@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ฟุตบอลโลก 2026 | ตารางการแข่งขันอย่างเป็นทางการ</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* full-width container */
+        .container-fluid {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* brand color palette: deep navy, vibrant gold, modern accent */
+        :root {
+            --brand-primary: #0B2B40;      /* deep teal/navy - authority */
+            --brand-secondary: #D4AF37;     /* gold - prestige, world cup energy */
+            --brand-accent: #E88D1F;        /* warm amber */
+            --brand-light: #EFF3F8;
+            --brand-white: #FFFFFF;
+            --brand-dark: #071e2c;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* header modern */
+        .brand-header {
+            background: var(--brand-white);
+            border-bottom: 3px solid var(--brand-secondary);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            padding: 1rem 0;
+            gap: 20px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1C5D6E 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-area span {
+            font-size: 0.85rem;
+            color: var(--brand-accent);
+            font-weight: 500;
+            display: block;
+        }
+
+        .header-link {
+            background: linear-gradient(95deg, var(--brand-primary), #1b4e64);
+            padding: 12px 28px;
+            border-radius: 60px;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-link a i {
+            font-size: 1.2rem;
+        }
+
+        .header-link:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(95deg, #09212f, #135b74);
+            box-shadow: 0 12px 20px -12px rgba(212, 175, 55, 0.4);
+        }
+
+        /* hero / intro section */
+        .hero-section {
+            background: linear-gradient(112deg, #F0F4F9 0%, #E9EFF5 100%);
+            padding: 3rem 0 2rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            background: var(--brand-secondary);
+            color: var(--brand-primary);
+            display: inline-block;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--brand-primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-highlight-link {
+            display: inline-block;
+            background: var(--brand-primary);
+            padding: 12px 32px;
+            border-radius: 60px;
+            margin-top: 1rem;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        .hero-highlight-link a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-highlight-link:hover {
+            background: var(--brand-accent);
+            transform: scale(1.02);
+        }
+
+        /* section styles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 2rem 0 1rem 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--brand-secondary);
+            border-radius: 4px;
+        }
+
+        /* schedule table modern */
+        .schedule-card {
+            background: var(--brand-white);
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+            overflow-x: auto;
+            margin: 2rem 0 2rem 0;
+            transition: var(--transition);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 600px;
+        }
+
+        .schedule-table th {
+            background: var(--brand-primary);
+            color: white;
+            padding: 18px 16px;
+            font-weight: 700;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .schedule-table td {
+            padding: 16px;
+            border-bottom: 1px solid #eef2f6;
+            color: #1e2f3f;
+            font-weight: 500;
+        }
+
+        .schedule-table tr:hover td {
+            background-color: #fef9e6;
+        }
+
+        .round-badge {
+            background: #f2e8cf;
+            color: #7a5c1a;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: all 0.25s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .info-card i {
+            font-size: 2.2rem;
+            color: var(--brand-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            color: #4a5b6b;
+        }
+
+        .team-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 1rem;
+            list-style: none;
+        }
+
+        .team-list li {
+            background: #f0f2f5;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--brand-primary);
+        }
+
+        /* footer */
+        .brand-footer {
+            background: var(--brand-dark);
+            color: #eef2fa;
+            margin-top: 3rem;
+            padding: 2.5rem 0 2rem;
+            border-top: 4px solid var(--brand-secondary);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-social a {
+            color: #cfddee;
+            font-size: 1.6rem;
+            transition: 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: var(--brand-secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-copy p {
+            font-size: 0.85rem;
+            opacity: 0.75;
+        }
+
+        .small-note {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 780px) {
+            .container-fluid {
+                padding: 0 20px;
+            }
+            .header-inner {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+            .hero-content h2 {
+                font-size: 1.9rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--brand-secondary);
+            border-radius: 60px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER: one line professional -->
+    <header class="brand-header">
+        <div class="container-fluid">
+            <div class="header-inner">
+                <div class="logo-area">
+                    <h1>⚽ WORLD CUP 2026</h1>
+                    <span>United · Canada · Mexico</span>
+                </div>
+                <!-- ตรงนี้คือลิงก์แรกตามโจทย์: anchor text "ตารางการแข่งขันฟุตบอลโลก 2026" -->
+                <div class="header-link">
+                    <a href="https://worldcup2026.chat/ตารางบอลโลก/" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-calendar-alt"></i> ตารางการแข่งขันฟุตบอลโลก 2026
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- INTRO SECTION + แทรกลิงก์แรกอีกครั้งตามที่โจทย์ต้องการให้ใส่ใน intro (content) -->
+        <section class="hero-section">
+            <div class="container-fluid">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-trophy"></i> ประวัติศาสตร์ 48 ทีม</div>
+                    <h2>ตารางการแข่งขันฟุตบอลโลก 2026 <br>ครบทุกแมตช์สำคัญ</h2>
+                    <p>การแข่งขันฟุตบอลโลก 2026 ถือเป็นหนึ่งในมหกรรมกีฬาที่ยิ่งใหญ่ที่สุดของโลก ซึ่งแฟนฟุตบอลจากทุกประเทศต่างเฝ้ารอคอยอย่างใจจดใจจ่อ การแข่งขันครั้งนี้มีความพิเศษมากกว่าทุกครั้งที่ผ่านมา เนื่องจากเป็นครั้งแรกที่มีการเพิ่มจำนวนทีมเข้าร่วมเป็น 48 ทีม และจัดการแข่งขันร่วมกันโดย 3 ประเทศ ได้แก่ สหรัฐอเมริกา แคนาดา และเม็กซิโก</p>
+                    <p>สำหรับแฟนบอลที่ต้องการติดตามทุกแมตช์อย่างใกล้ชิด การรู้ <strong>ตารางการแข่งขันฟุตบอลโลก 2026</strong> ล่วงหน้าจะช่วยให้สามารถวางแผนการรับชมได้ง่ายขึ้น บทความนี้จะพาคุณไปดูรายละเอียดของโปรแกรมการแข่งขัน รอบต่าง ๆ และข้อมูลสำคัญที่ควรรู้เกี่ยวกับฟุตบอลโลก 2026</p>
+                    <!-- ลิงก์แรกอีกครั้ง (intro link) ตามคำสั่ง: first link intro ma lgana hai -->
+                    <div class="hero-highlight-link">
+                        <a href="https://worldcup2026.chat/ตารางบอลโลก/" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-futbol"></i> ดูตารางการแข่งขันฟุตบอลโลก 2026 ล่าสุด 
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- รูปแบบการแข่งขัน section -->
+        <div class="container-fluid">
+            <h2 class="section-title">⚡ รูปแบบการแข่งขัน 2026</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-users"></i>
+                    <h3>48 ทีม</h3>
+                    <p>ครั้งแรกในประวัติศาสตร์! จำนวนทีมเพิ่มขึ้นจาก 32 เป็น 48 ทีม ทำให้จำนวนแมตช์เพิ่มขึ้นถึง 104 นัด ความตื่นเต้นเข้มข้นกว่าเดิม</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>เจ้าภาพร่วม 3 ชาติ</h3>
+                    <p>สหรัฐอเมริกา · แคนาดา · เม็กซิโก จัดการแข่งขันร่วมกัน ถือเป็นครั้งแรกที่มีเจ้าภาพร่วม 3 ประเทศในฟุตบอลโลก</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>รอบใหม่: 32 ทีมสุดท้าย</h3>
+                    <p>รอบ Knockout จะเริ่มที่รอบ 32 ทีม (Round of 32) เพิ่มความดุเดือดและโอกาสเซอร์ไพรส์</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ตารางแข่งขันหลัก (ครบทุกแมตช์สำคัญ) -->
+        <div class="container-fluid">
+            <h2 class="section-title">📅 ตารางการแข่งขันฟุตบอลโลก 2026 ล่าสุด</h2>
+            <div class="schedule-card">
+                <table class="schedule-table">
+                    <thead>
+                        <tr><th>รอบการแข่งขัน</th><th>ช่วงเวลาโดยประมาณ</th><th>แมตช์สำคัญ (ไฮไลท์)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="round-badge">รอบแบ่งกลุ่ม</span></td><td>มิถุนายน 2026 (11-27 มิ.ย.)</td><td>เปิดสนาม: สหรัฐอเมริกา vs คู่แข่ง, แคนาดา, เม็กซิโก, บราซิล, อาร์เจนตินา ลงสนาม</td></tr>
+                        <tr><td><span class="round-badge">รอบ 32 ทีมสุดท้าย</span></td><td>ปลายเดือนมิถุนายน – 1 กรกฎาคม 2026</td><td>นัด knock-out นัดแรก เริ่มดราม่า 48 ทีมเหลือ 32</td></tr>
+                        <tr><td><span class="round-badge">รอบ 16 ทีมสุดท้าย</span></td><td>ต้นกรกฎาคม 2026 (2-6 กรกฎาคม)</td><td>พบกันหนัก: ฝรั่งเศส-อังกฤษ? เกมระดับตำนาน</td></tr>
+                        <tr><td><span class="round-badge">รอบก่อนรองชนะเลิศ</span></td><td>กรกฎาคม 2026 (9-10 กรกฎาคม)</td><td>8 ทีมสุดท้าย เข้มข้นสูสี</td></tr>
+                        <tr><td><span class="round-badge">รอบรองชนะเลิศ</span></td><td>กลางเดือนกรกฎาคม 2026 (14-15 กรกฎาคม)</td><td>ศึกชิงชัยเข้ารอบชิง</td></tr>
+                        <tr><td><span class="round-badge">รอบชิงอันดับ 3</span></td><td>กรกฎาคม 2026 (18 กรกฎาคม)</td><td>ชิงที่สามของโลก</td></tr>
+                        <tr><td><span class="round-badge">รอบชิงชนะเลิศ</span></td><td>กรกฎาคม 2026 (19 กรกฎาคม)</td><td>🏆 ชี้ชะตาแชมป์โลก 2026 ที่สนาม MetLife Stadium</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: -1rem; font-size: 0.85rem; color: #6c7a89;"><i class="fas fa-info-circle"></i> ตารางอ้างอิงตามประกาศของ FIFA 2026 (อาจมีการปรับเปลี่ยนเล็กน้อยตามเวลาท้องถิ่น)</p>
+        </div>
+
+        <!-- ทีมเต็งและทีมที่น่าจับตามอง -->
+        <div class="container-fluid">
+            <h2 class="section-title">🌟 ทีมเต็งที่น่าจับตามอง</h2>
+            <div class="info-card" style="background: #ffffff; margin-bottom: 2rem;">
+                <i class="fas fa-star-of-life" style="color: #D4AF37;"></i>
+                <p style="font-weight: 600; margin: 0.5rem 0;">ทุกครั้งที่ฟุตบอลโลกเริ่มต้นขึ้น ย่อมมีทีมที่ถูกยกให้เป็นตัวเต็งในการคว้าแชมป์ ในปี 2026 หลายทีมชาติชั้นนำยังคงได้รับการคาดหมายว่าจะทำผลงานได้ดี รายชื่อทีมที่แฟนบอลให้ความสนใจ:</p>
+                <ul class="team-list">
+                    <li><i class="fas fa-flag-checkered"></i> บราซิล</li><li><i class="fas fa-trophy"></i> อาร์เจนตินา</li><li>🇫🇷 ฝรั่งเศส</li><li>🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ</li>
+                    <li>🇩🇪 เยอรมนี</li><li>🇪🇸 สเปน</li><li>🇵🇹 โปรตุเกส</li><li>🇳🇱 เนเธอร์แลนด์</li>
+                </ul>
+                <p style="margin-top: 1rem;">ทีมเหล่านี้ล้วนมีนักเตะคุณภาพสูงและประสบการณ์ในเวทีระดับโลก ทำให้มีโอกาสก้าวไปสู่รอบลึกของการแข่งขัน</p>
+            </div>
+        </div>
+
+        <!-- วิธีติดตาม + ความสำคัญ + ข้อมูลเพิ่ม -->
+        <div class="container-fluid">
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>ติดตามตารางแข่ง</h3>
+                    <p>ในยุคดิจิทัล แฟนบอลสามารถติดตามโปรแกรมการแข่งขันได้ผ่านเว็บไซต์กีฬา แอปพลิเคชันฟุตบอล หรือแพลตฟอร์มข่าวสารออนไลน์ เพื่อไม่พลาดทุกแมตช์ของทีมโปรด</p>
+                    <div style="margin-top: 16px;"><i class="fas fa-check-circle" style="color: #D4AF37;"></i> อัปเดตผล实时</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>ความสำคัญของตาราง</h3>
+                    <p>ตารางการแข่งขันถือเป็นข้อมูลสำคัญสำหรับแฟนบอล เพราะช่วยวางแผนการรับชม โดยเฉพาะหลายประเทศและหลายเขตเวลา นอกจากนี้ยังช่วยวิเคราะห์เกม เส้นทางสู่แชมป์</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-city"></i>
+                    <h3>สนามระดับโลก</h3>
+                    <p>หลายเมืองสำคัญในอเมริกาเหนือถูกใช้เป็นสนามแข่ง เช่น Los Angeles, New York/New Jersey, Dallas, Vancouver, Mexico City แต่ละสนามทันสมัยจุคนนับหมื่น</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- บทสรุป และ Link แบบ subtle -->
+        <div class="container-fluid">
+            <div style="background: linear-gradient(110deg, #FEF9E6, white); border-radius: 32px; padding: 2rem; margin: 2rem 0; border-left: 6px solid var(--brand-secondary);">
+                <h3 style="font-size: 1.8rem; font-weight: 800;">📌 บทสรุป</h3>
+                <p style="font-size: 1rem; line-height: 1.5;">ตารางการแข่งขันฟุตบอลโลก 2026 เป็นข้อมูลที่แฟนบอลทั่วโลกให้ความสนใจอย่างมาก เนื่องจากการแข่งขันครั้งนี้มีความพิเศษทั้งในด้านจำนวนทีมที่เพิ่มขึ้น การเป็นเจ้าภาพร่วมของ 3 ประเทศ และรูปแบบการแข่งขันใหม่ที่น่าตื่นเต้น การติดตามตารางการแข่งขันอย่างใกล้ชิดจะช่วยให้คุณไม่พลาดทุกแมตช์สำคัญ พร้อมร่วมลุ้นและเชียร์ทีมโปรดตลอดทัวร์นาเมนต์ฟุตบอลที่ยิ่งใหญ่ที่สุดในโลก</p>
+                <div style="margin-top: 24px;">
+                    <a href="https://worldcup2026.chat/ตารางบอลโลก/" target="_blank" style="background: var(--brand-primary); color: white; text-decoration: none; padding: 12px 28px; border-radius: 60px; display: inline-flex; align-items: center; gap: 12px; font-weight: 700;"><i class="fas fa-calendar-week"></i> ตรวจสอบตารางการแข่งขันฟุตบอลโลก 2026 ล่าสุดอีกครั้ง</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER มี social links -->
+    <footer class="brand-footer">
+        <div class="container-fluid">
+            <div class="footer-inner">
+                <div class="footer-copy">
+                    <p><i class="far fa-copyright"></i> 2026 FIFA World Cup Hub | Unofficial Fan Zone</p>
+                    <p>🇺🇸 🇨🇦 🇲🇽 48 ทีม · 16 เมืองเจ้าภาพ</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="small-note">
+                ตารางการแข่งขันฟุตบอลโลก 2026 อ้างอิงจากกำหนดการของ FIFA เบื้องต้น ข้อมูลเพื่อการวางแผนรับชม <br>
+                <i class="fas fa-link"></i> แหล่งข้อมูลหลัก: worldcup2026.chat
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
